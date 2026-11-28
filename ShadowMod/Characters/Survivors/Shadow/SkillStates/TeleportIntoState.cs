@@ -42,7 +42,7 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
             }
             teleportInDuration = teleportInBaseDuration / attackSpeedStat;
             duration = baseDuration / attackSpeedStat;
-            offset = StickToTargetState.GetStickOffset(target, transform);
+            offset = StickToTargetState.GetStickOffset(target, transform.position, -GetAimRay().direction);
             handle = ChaosSnapManager.instance.Teleport(characterBody, target.transform.position + offset, teleportInDuration, teleportInDuration);
             PlayAnimation();
             var grav = characterMotor.gravityParameters;
@@ -69,6 +69,25 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
                 }
             }
         }
+        private float RaycastAgainstWall(Vector3 origin, Vector3 direction, float maxDistance, float wallCushion)
+        {
+            int hitCount = HGPhysics.SphereCastAll(out RaycastHit[] array, origin, wallCushion, direction, maxDistance, LayerIndex.world.mask, QueryTriggerInteraction.Ignore);
+            float num = maxDistance;
+            for (int i = 0; i < hitCount; i++)
+            {
+                float distance = array[i].distance;
+                if (distance < num)
+                {
+                    Collider collider = array[i].collider;
+                    if (collider && !collider.GetComponent<NonSolidToCamera>())
+                    {
+                        num = distance;
+                    }
+                }
+            }
+            HGPhysics.ReturnResults(array);
+            return num;
+        }
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -88,6 +107,11 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
             if (isAuthority)
             {
                 characterMotor.velocity = Vector3.Lerp(characterMotor.velocity, Vector3.zero, fixedAge / teleportInDuration);
+                if (fixedAge < teleportInDuration)
+                {
+                    Vector3 direction = -GetAimRay().direction;
+                    offset = StickToTargetState.GetStickOffset(target, transform.position, direction, RaycastAgainstWall(transform.position, direction, 1.5f, 0.1f));
+                }
                 if (fixedAge >= duration)
                 {
                     SetNextState();

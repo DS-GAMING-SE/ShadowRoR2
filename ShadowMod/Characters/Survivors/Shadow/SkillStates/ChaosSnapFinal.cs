@@ -73,10 +73,14 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
         }
         private void Attack()
         {
-            Util.PlaySound("Play_dsshadowthehedgehog_hit_large", gameObject);
+            if (target) Util.PlaySound("Play_dsshadowthehedgehog_hit_large", gameObject);
             CreateAttack();
             ModifyAttack(attack);
             FireAttack();
+            if (isAuthority && target && target.isActiveAndEnabled && target.healthComponent && GetHitEffectPrefab())
+            {
+                EffectManager.SimpleEffect(GetHitEffectPrefab(), characterBody.corePosition + (GetAimRay().direction * 0.5f), Quaternion.LookRotation(GetAimRay().direction), true);
+            }
             if (activatorSkillSlot) activatorSkillSlot.SetBlockedCooldownSkillState(false);
             attacked = true;
         }
@@ -88,6 +92,10 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
         public virtual void PlayAnimation()
         {
             PlayCrossfade("Gesture, Override", "Slash1", playbackRateParam, duration, 0.1f * duration);
+        }
+        protected virtual GameObject GetHitEffectPrefab()
+        {
+            return ShadowAssets.doomBlastEffect;
         }
         public override void OnSerialize(NetworkWriter writer)
         {

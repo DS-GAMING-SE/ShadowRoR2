@@ -42,8 +42,12 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
         }
         public static Vector3 GetStickOffset(HurtBox target, Transform user)
         {
-            Vector3 offset = target.collider.ClosestPoint(user.transform.position);
-            offset += ((user.position - target.transform.position).normalized * 1.5f);
+            return GetStickOffset(target, user.position, (user.transform.position - target.transform.position).normalized);
+        }
+        public static Vector3 GetStickOffset(HurtBox target, Vector3 userPosition, Vector3 direction, float magnitude = 1.5f)
+        {
+            Vector3 offset = target.collider.ClosestPoint(userPosition);
+            offset += direction * magnitude;
             return offset - target.transform.position;
         }
         public override void OnExit()

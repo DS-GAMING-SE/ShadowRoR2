@@ -23,6 +23,8 @@ namespace ShadowMod.Characters.Survivors.Shadow
 
         public static GameObject chaosMarkConsumeEffect;
 
+        public static EntityStateGameObject doomBlastEffect;
+
         public static EntityStateGameObject chaosSpearOrbEffect;
         public static EntityStateGameObject chaosSpearHitEffect;
         public static Material chaosSpearShockingOverlay;
@@ -109,6 +111,8 @@ namespace ShadowMod.Characters.Survivors.Shadow
         public static AssetReferenceT<GameObject> projectileExplodeEffect = new AssetReferenceT<GameObject>("05b273758480af74a919e826c7b80a86");
         public static AssetReferenceT<GameObject> swingEffect = new AssetReferenceT<GameObject>("3534552e7829f9842ba3156065afc540");
         public static AssetReferenceT<GameObject> hitEffect = new AssetReferenceT<GameObject>("48eebb9268b618943a4b60bb011fb96d");
+
+        public static AssetReferenceT<GameObject> doomBlastRef = new("4182b1e7b6c68a34b8bf49b3bc00866f");
 
         public static AssetReferenceT<GameObject> chaosSpearOrbRef = new("141d1d52f19f4c846b85dc6c728e4766");
         public static AssetReferenceT<GameObject> chaosSpearHitRef = new("cb1538cda4ed7d146bf7d2718d328508");
@@ -224,11 +228,35 @@ namespace ShadowMod.Characters.Survivors.Shadow
             chaosSpearShockingOverlay.SetFloat("_Boost", 4f);
             doomSpearShockingOverlay = AssetAsyncReferenceManager<Material>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Drones.matIsShockedRed_mat).WaitForCompletion();
             Material matInkTrail = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Tanker.matTankerAccelerantTrail_mat)).WaitForCompletion();
+            Material matInkStreak = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_VoidMegaCrab.matVoidCrabAntiMatterParticleStreak_mat)).WaitForCompletion());
+            matInkStreak.name = "matShadowInkStreak";
+            matInkStreak.SetTexture("_RemapTex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampMaulingRockHit_png)).WaitForCompletion());
+            matInkStreak.SetColor("_TintColor", new Color(0.06f, 0.06f, 0.06f));
+            matInkStreak.SetTexture("_MainTex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Imp.texImpSwipeMask_png)).WaitForCompletion());
+            Material matInkSplat = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Tanker.matTankerGreasePuddleStreaks_mat)).WaitForCompletion();
+            Material matDoomSwing = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matWideGlow_mat)).WaitForCompletion());
+            matDoomSwing.name = "matShadowDoomSwing";
+            matDoomSwing.SetColor("_TintColor", Color.red);
+            matDoomSwing.SetTextureScale("_MainTex", new Vector2(1f, 2f));
+            matDoomSwing.SetTextureOffset("_MainTex", new Vector2(0, -0.5f));
+            matDoomSwing.SetTexture("_RemapTex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_Common_ColorRamps.texRampStrongerBurn_png)).WaitForCompletion());
+            matDoomSwing.SetFloat("_AlphaBoost", 0.5f);
+            matDoomSwing.SetFloat("_AlphaBias", 0.25f);
+            matDoomSwing.SetFloat("_Boost", 20f);
+            matDoomSwing.SetFloat("_DepthOffset", -1.5f);
+            matDoomSwing.SetInt("_ZTest", 8);
+            matDoomSwing.SetFloat("_InvFade", 0.7f);
+            Material matDoomStars = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_Common_Void.matNullifierGemPortal3_mat)).WaitForCompletion());
+            matDoomStars.SetTexture("_Height1", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX_ParticleMasks.texAlphaGradient2Mask_png)).WaitForCompletion());
+            matDoomStars.SetTextureScale("_Height1", new Vector2(1, 1));
+            matDoomStars.SetTextureOffset("_Height1", new Vector2(0, 0));
+            matDoomStars.SetVector("_ScrollSpeed", new Vector4(0, 0, 3, 10));
             // Look into Death Mark VFX mats for Doom
 
             Mesh donut1Mesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mdlVFXDonut1_fbx).WaitForCompletion();
             Mesh donut2Mesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mdlVFXDonut2_fbx).WaitForCompletion();
             Mesh donut5Mesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mdlVFXDonut5_fbx).WaitForCompletion();
+            Mesh donut6Mesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mdlVFXDonut6_fbx).WaitForCompletion();
             Mesh noiseSphereMesh /*double radius of normal sphere?*/ = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3.mdlNoiseSphere_01_fbx_GEO_NoiseSphere_).WaitForCompletion();
             Mesh electricMesh1 = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_DefectiveUnit.mdlDetonate_DebuffBolt01_fbx).WaitForCompletion();
             Mesh electricMesh2 = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_DefectiveUnit.mdlDetonate_DebuffBolt02_fbx).WaitForCompletion();
@@ -263,6 +291,31 @@ namespace ShadowMod.Characters.Survivors.Shadow
 
             boostFlashEffect = HedgehogUtils.Assets.CreateBoostFlashEffect("ShadowBoostFlash", AssetAsyncReferenceManager<Texture>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), ShadowSurvivor.shadowYellowColor);
             boostAuraEffect = HedgehogUtils.Assets.CreateBoostAuraEffect("ShadowBoostAura", AssetAsyncReferenceManager<Texture>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampDroneFire_png).WaitForCompletion(), ShadowSurvivor.shadowYellowColor);
+
+            #region Doom Blast
+            GameObject doomBlastPrefab = AssetAsyncReferenceManager<GameObject>.LoadAsset(doomBlastRef).WaitForCompletion();
+            doomBlastEffect = new EntityStateGameObject(doomBlastRef.AssetGUID);
+            doomBlastEffect.unloadType = AsyncReferenceHandleUnloadType.OnRunEnd;
+            Asset.CreateEffect(doomBlastPrefab, 0.75f, false, "", out _, out _);
+            doomBlastPrefab.transform.GetChild(0).GetComponent<ParticleSystemRenderer>().sharedMaterial = matTracerBright;
+            doomBlastPrefab.transform.GetChild(1).GetComponent<ParticleSystemRenderer>().sharedMaterial = matTracerBright;
+            doomBlastPrefab.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().sharedMaterial = matGlowSoft;
+            doomBlastPrefab.transform.GetChild(3).gameObject.SetMaterialAndMesh(matInkStreak, donut2Mesh);
+            doomBlastPrefab.transform.GetChild(4).gameObject.SetMaterialAndMesh(matDoomSwing, donut2Mesh);
+            doomBlastPrefab.transform.GetChild(5).gameObject.SetMaterialAndMesh(matInkStreak, donut2Mesh);
+            doomBlastPrefab.transform.GetChild(6).gameObject.SetMaterialAndMesh(matDoomSwing, donut2Mesh);
+            doomBlastPrefab.transform.GetChild(7).gameObject.SetMaterialAndMesh(matSubtleSoftRing, donut5Mesh);
+            doomBlastPrefab.transform.GetChild(8).GetComponent<ParticleSystemRenderer>().sharedMaterial = matGlowStrongHorizontal;
+            doomBlastPrefab.transform.GetChild(9).GetComponent<ParticleSystemRenderer>().sharedMaterial = matInkSplat;
+            doomBlastPrefab.transform.GetChild(10).GetComponent<ParticleSystemRenderer>().sharedMaterial = matInkSplat;
+            var doomBlastPP = doomBlastPrefab.transform.GetChild(11);
+            var doomBlastPPDuration = doomBlastPP.gameObject.AddComponent<PostProcessDuration>();
+            doomBlastPPDuration.ppVolume = doomBlastPP.GetComponent<PostProcessVolume>();
+            doomBlastPPDuration.ppVolume.sharedProfile = ppRed;
+            doomBlastPPDuration.maxDuration = 0.35f;
+            doomBlastPPDuration.ppWeightCurve = AnimationCurve.EaseInOut(0f, 0.18f, 1f, 0f);
+            doomBlastPrefab.transform.GetChild(12).gameObject.SetMaterialAndMesh(matDoomStars, donut6Mesh);
+            #endregion
 
             #region Chaos Spear Hit
             GameObject chaosSpearHitPrefab = AssetAsyncReferenceManager<GameObject>.LoadAsset(chaosSpearHitRef).WaitForCompletion();
@@ -367,12 +420,12 @@ namespace ShadowMod.Characters.Survivors.Shadow
             Asset.CreateEffect(chaosBoostActivationPrefab, 1f, true, "", out var chaosBoostActivationVfx, out var chaosBoostActivationEff);
             chaosBoostActivationVfx.vfxIntensity = VFXAttributes.VFXIntensity.Medium;
             chaosBoostActivationEff.applyScale = true;
-            var pp = chaosBoostActivationPrefab.transform.GetChild(0);
-            var ppDuration = pp.gameObject.AddComponent<PostProcessDuration>();
-            ppDuration.ppVolume = pp.GetComponent<PostProcessVolume>();
-            ppDuration.ppVolume.sharedProfile = ppRed;
-            ppDuration.maxDuration = 0.35f;
-            ppDuration.ppWeightCurve = AnimationCurve.EaseInOut(0f, 0.5f, 1f, 0f);
+            var chaosBoostPP = chaosBoostActivationPrefab.transform.GetChild(0);
+            var chaosBoostPPDuration = chaosBoostPP.gameObject.AddComponent<PostProcessDuration>();
+            chaosBoostPPDuration.ppVolume = chaosBoostPP.GetComponent<PostProcessVolume>();
+            chaosBoostPPDuration.ppVolume.sharedProfile = ppRed;
+            chaosBoostPPDuration.maxDuration = 0.35f;
+            chaosBoostPPDuration.ppWeightCurve = AnimationCurve.EaseInOut(0f, 0.5f, 1f, 0f);
             chaosBoostActivationPrefab.transform.GetChild(1).gameObject.AddLightIntensityCurve(AnimationCurve.EaseInOut(0f, 1f, 1f, 0f), 0.5f);
             chaosBoostActivationPrefab.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().sharedMaterial = matSphereBurst;
             chaosBoostActivationPrefab.transform.GetChild(3).GetComponent<ParticleSystemRenderer>().sharedMaterial = matGlowHard;

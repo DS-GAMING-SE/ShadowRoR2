@@ -115,14 +115,13 @@ namespace ShadowMod.Characters.Survivors.Shadow
         }
         public override BaseSkillInstanceData OnAssigned([NotNull] GenericSkill skillSlot)
         {
-            KillCooldownInstanceData instanceData = new KillCooldownInstanceData { chaosBoostComponent = skillSlot.GetComponent<ChaosBoostComponent>(), skillSlot = skillSlot };
+            KillCooldownInstanceData instanceData = new KillCooldownInstanceData { chaosBoostComponent = skillSlot.GetComponent<ChaosBoostComponent>(), skillSlot = skillSlot, chargedEffect = chargedEffect };
             instanceData.chaosBoostComponent.AddKillCooldownSkill(skillSlot);
             instanceData.skillSlot.characterBody.onInventoryChanged += instanceData.UpdateKillCooldown;
             instanceData.chaosBoostComponent.onKillCooldownChargedChanged += instanceData.ChargedEffect;
-            skillSlot.stock = skillSlot.characterBody.inventory ? (skillSlot.characterBody.inventory.GetItemCountEffective(killCooldownChargeItemDef) >= Mathf.CeilToInt(skillSlot.finalRechargeInterval) ? 1 : 0) : 0;
             if (fullRestockOnAssign && skillSlot.characterBody.inventory)
             {
-                instanceData.restockGiven = true;
+                instanceData.inventoryAssigned = true;
                 skillSlot.characterBody.inventory.GiveItemRented(killCooldownChargeItemDef.itemIndex, Mathf.CeilToInt(skillSlot.finalRechargeInterval));
             }
             return instanceData;
@@ -149,10 +148,14 @@ namespace ShadowMod.Characters.Survivors.Shadow
             // apparently, setting the recharge rate to 0 hides the cooldown in the UI, which is bad
             if (skillSlot.characterBody.inventory)
             {
-                if (fullRestockOnAssign && !((KillCooldownInstanceData)skillSlot.skillInstanceData).restockGiven)
+                if (!((KillCooldownInstanceData)skillSlot.skillInstanceData).inventoryAssigned)
                 {
-                    ((KillCooldownInstanceData)skillSlot.skillInstanceData).restockGiven = true;
-                    skillSlot.characterBody.inventory.GiveItemRented(killCooldownChargeItemDef.itemIndex, Mathf.CeilToInt(skillSlot.finalRechargeInterval));
+                    ((KillCooldownInstanceData)skillSlot.skillInstanceData).inventoryAssigned = true;
+                    skillSlot.stock = skillSlot.characterBody.inventory.GetItemCountEffective(killCooldownChargeItemDef) >= Mathf.CeilToInt(skillSlot.finalRechargeInterval) ? 1 : 0;
+                    if (fullRestockOnAssign)
+                    {
+                        skillSlot.characterBody.inventory.GiveItemRented(killCooldownChargeItemDef.itemIndex, Mathf.CeilToInt(skillSlot.finalRechargeInterval));
+                    }
                 }
             }
         }
@@ -160,7 +163,7 @@ namespace ShadowMod.Characters.Survivors.Shadow
         {
             public ChaosBoostComponent chaosBoostComponent;
             public GenericSkill skillSlot;
-            public bool restockGiven = false;
+            public bool inventoryAssigned = false;
             public EntityStateGameObject chargedEffect;
             public void UpdateKillCooldown()
             {
@@ -195,7 +198,7 @@ namespace ShadowMod.Characters.Survivors.Shadow
             instanceData.skillSlot.characterBody.onInventoryChanged += instanceData.UpdateKillCooldown;
             if (fullRestockOnAssign && skillSlot.characterBody.inventory)
             {
-                instanceData.restockGiven = true;
+                instanceData.inventoryAssigned = true;
                 skillSlot.characterBody.inventory.GiveItemRented(killCooldownChargeItemDef.itemIndex, Mathf.CeilToInt(skillSlot.finalRechargeInterval));
             }
             return instanceData;
@@ -232,7 +235,6 @@ namespace ShadowMod.Characters.Survivors.Shadow
         public Sprite upgradeSkillIcon;
         public float upgradeRechargeInterval;
         public SkillDef upgradeSkillOverride;
-        public EntityStateGameObject chargedEffect;
         public override Sprite GetCurrentIcon([NotNull] GenericSkill skillSlot)
         {
             if (upgradeSkillIcon && skillSlot.characterBody && skillSlot.characterBody.HasBuff(ShadowBuffs.chaosBoostBuff))
