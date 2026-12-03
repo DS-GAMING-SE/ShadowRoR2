@@ -42,11 +42,9 @@ namespace ShadowMod.Characters.Survivors.Shadow
         public const float chaosSnapCooldown = 5f;
 
         #region Doom Blast
-        public const float doomBlastFinalDamageCoefficient = 10f;
-        public const float doomBlastFinalProcCoefficient = 1.5f;
-
-        public const float doomBlastExtraDamageCoefficient = 10f;
-        public const float doomBlastExtraProcCoefficient = 1.5f;
+        public const float doomBlastDamageCoefficient = 10f;
+        public const float doomBlastProcCoefficient = 1.5f;
+        public const float doomBlastLaunchForce = 1000f;
         #endregion
 
         #endregion

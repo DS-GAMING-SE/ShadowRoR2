@@ -1,4 +1,5 @@
 ﻿using EntityStates;
+using R2API.Networking.Interfaces;
 using RoR2;
 using System;
 using System.Collections.Generic;
@@ -50,8 +51,13 @@ namespace ShadowMod.Characters.Survivors.Shadow
         [DamageMacroMethod(assignToStaticReference = "shadowChaosMarkAttackIdentityIndex", index = AttackIdentityIndex.AssignAtRuntime, phase = (DamageMacroPhase.PostDamageCalculation), searchableName = "ShadowChaosMark")]
         private static void DamageMacroShadowChaosMark(ref DamageMacroData damageMacroData)
         {
-            if (/*damageMacroData.damageInfo.HasModdedDamageType(chaosMark) &&*/ damageMacroData.victimCharacterBody)
+            if (damageMacroData.victimCharacterBody)
             {
+                if (damageMacroData.victimCharacterBody.HasBuff(ShadowBuffs.chaosMarkDebuff) && damageMacroData.attackerBody)
+                {
+                    new NetworkChaosMarkConsume(damageMacroData.attackerBody, damageMacroData.attackerBody.skillLocator.primary).Send(R2API.Networking.NetworkDestination.Clients);
+                    return;
+                }
                 damageMacroData.victimCharacterBody.AddTimedBuff(ShadowBuffs.chaosMarkDebuff, ShadowStaticValues.chaosMarkDuration);
             }
         }

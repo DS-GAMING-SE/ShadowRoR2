@@ -94,7 +94,7 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
         }
         protected virtual GameObject GetHitEffectPrefab()
         {
-            return ShadowAssets.doomBlastEffect;
+            return null;
         }
         public override void OnSerialize(NetworkWriter writer)
         {

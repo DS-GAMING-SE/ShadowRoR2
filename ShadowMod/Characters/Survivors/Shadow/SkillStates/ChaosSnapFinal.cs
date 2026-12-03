@@ -15,7 +15,7 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
         protected OverlapAttack attack = new OverlapAttack();
         public HurtBox target;
 
-        protected const float baseDuration = 0.4f;
+        protected const float baseDuration = 0.55f;
         protected float duration;
         protected float attackPercentTime;
         protected bool attacked;
@@ -44,8 +44,12 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
             }
             if (isAuthority && fixedAge > duration)
             {
-                outer.SetNextStateToMain();
+                SetNextState();
             }
+        }
+        protected virtual void SetNextState()
+        {
+            outer.SetNextStateToMain();
         }
         protected void CreateAttack()
         {
@@ -68,7 +72,7 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
             if (target && target.healthComponent && !target.healthComponent.body.HasBuff(RoR2Content.Buffs.Intangible))
             {
                 if (NetworkServer.active) target.healthComponent.body.RemoveBuff(HedgehogUtils.Buffs.suppressDeathBuff);
-                if (isAuthority) attack.ProcessHits([new OverlapAttack.OverlapInfo { hurtBox = target, hitPosition = target.collider.ClosestPoint(transform.position), pushDirection = GetAimRay().direction, hitOrigin = transform.position }]);
+                if (isAuthority) attack.ProcessHits([new OverlapAttack.OverlapInfo { hurtBox = target, hitPosition = target.collider.ClosestPoint(transform.position), pushDirection = GetAimDirection(), hitOrigin = transform.position }]);
             }
         }
         private void Attack()
@@ -79,10 +83,18 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
             FireAttack();
             if (isAuthority && target && target.isActiveAndEnabled && target.healthComponent && GetHitEffectPrefab())
             {
-                EffectManager.SimpleEffect(GetHitEffectPrefab(), characterBody.corePosition + (GetAimRay().direction * 0.5f), Quaternion.LookRotation(GetAimRay().direction), true);
+                EffectManager.SimpleEffect(GetHitEffectPrefab(), characterBody.corePosition, GetAimRotation(), true);
             }
             if (activatorSkillSlot) activatorSkillSlot.SetBlockedCooldownSkillState(false);
             attacked = true;
+        }
+        protected virtual Vector3 GetAimDirection()
+        {
+            return GetAimRay().direction;
+        }
+        protected virtual Quaternion GetAimRotation()
+        {
+            return Quaternion.LookRotation(GetAimDirection());
         }
         public override void OnExit()
         {
@@ -95,7 +107,7 @@ namespace ShadowMod.Characters.Survivors.Shadow.SkillStates
         }
         protected virtual GameObject GetHitEffectPrefab()
         {
-            return ShadowAssets.doomBlastEffect;
+            return null;
         }
         public override void OnSerialize(NetworkWriter writer)
         {

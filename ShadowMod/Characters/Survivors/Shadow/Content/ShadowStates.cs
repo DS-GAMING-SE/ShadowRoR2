@@ -30,6 +30,12 @@ namespace ShadowMod.Characters.Survivors.Shadow
             #region Doom Powers
             Modules.Content.AddEntityState(typeof(GainingDoomPower));
 
+            Modules.Content.AddEntityState(typeof(DoomBlastIn));
+            Modules.Content.AddEntityState(typeof(DoomBlastPummel));
+            Modules.Content.AddEntityState(typeof(DoomBlastFinal));
+            Modules.Content.AddEntityState(typeof(DoomBlastExtraIn));
+            Modules.Content.AddEntityState(typeof(DoomBlastExtra));
+
             Modules.Content.AddEntityState(typeof(DoomSpear));
             Modules.Content.AddEntityState(typeof(ShockStateDoomSpear));
             #endregion

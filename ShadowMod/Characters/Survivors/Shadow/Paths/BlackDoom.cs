@@ -111,7 +111,11 @@ namespace ShadowMod.Characters.Survivors.Shadow.Paths
         }
         public string GetContextString(Interactor activator)
         {
-            return Language.GetString(ShadowSurvivor.SHADOW_PREFIX + "BLACK_DOOM_CONTEXT");
+            if (activator.TryGetComponent<CharacterBody>(out var body) && GetPath(body.inventory) == ShadowPaths.Path.Dark)
+            {
+                return Language.GetString(ShadowSurvivor.SHADOW_PREFIX + "BLACK_DOOM_CONTEXT_DARK");
+            }
+            return Language.GetString(ShadowSurvivor.SHADOW_PREFIX + "BLACK_DOOM_CONTEXT_NEUTRAL");
         }
 
         public Interactability GetInteractability(Interactor activator)

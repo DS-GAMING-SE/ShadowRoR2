@@ -478,7 +478,7 @@ namespace ShadowMod.Characters.Survivors.Shadow
             doomBlastSkillDef.skillNameToken = SHADOW_PREFIX + "PRIMARY_DOOM_BLAST_NAME";
             doomBlastSkillDef.skillDescriptionToken = SHADOW_PREFIX + "PRIMARY_DOOM_BLAST_DESCRIPTION";
             doomBlastSkillDef.icon = ShadowAssets.doomBlastSkillIconRef.LoadAssetAsync().WaitForCompletion();
-            //doomBlastSkillDef.activationState = new EntityStates.SerializableEntityStateType(typeof(ChaosSnapIn));
+            doomBlastSkillDef.activationState = new EntityStates.SerializableEntityStateType(typeof(DoomBlastIn));
 
             ChaosBoostSkillDef doomWingSkillDef = ScriptableObject.Instantiate(chaosBoostSkillDef);
             doomWingSkillDef.skillName = "ShadowDoomWing";

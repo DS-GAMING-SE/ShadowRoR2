@@ -63,9 +63,9 @@ namespace ShadowMod.Characters.Survivors.Shadow
             Language.Add(prefix + "PRIMARY_CHAOS_SNAP_DESCRIPTION", $"{UtilityText("Homing")}. Teleport to the target and pummel them for {DamageValueText(chaosSnapPummelDamageCoefficient)} repeatedly while the skill is held. Release to {UtilityText("Launch")} the target for {DamageValueText(chaosSnapFinalDamageCoefficient)}. {HedgehogUtils.Helpers.wipIcon} Use your {UtilityText("utility skill")} to teleport away from or behind the target.");
 
             #region Doom
-            Language.Add(prefix + "PRIMARY_DOOM_BLAST_NAME", HedgehogUtils.Helpers.wipIcon + " Doom Blast");
-            Language.Add(prefix + "PRIMARY_DOOM_BLAST_DESCRIPTION", $"{UtilityText("Homing")}. Teleport to the target and pummel them for {DamageValueText(chaosSnapPummelDamageCoefficient)} repeatedly while the skill is held. Release to {UtilityText("Launch")} the target for {DamageValueText(chaosSnapFinalDamageCoefficient)}. {HedgehogUtils.Helpers.wipIcon} Use your {UtilityText("utility skill")} to teleport away from or behind the target. {RedText($"Hold for the skill's entire duration to attack again for {doomBlastExtraDamageCoefficient * 100f}%")}");
-            Language.Add(prefix + "PRIMARY_DOOM_BLAST_PICKUP", $"Hold for the skill's entire duration to attack again for {RedText($"{doomBlastExtraDamageCoefficient * 100f}%")}. {RedText("Corrupts Chaos Snap")}.");
+            Language.Add(prefix + "PRIMARY_DOOM_BLAST_NAME", "Doom Blast");
+            Language.Add(prefix + "PRIMARY_DOOM_BLAST_DESCRIPTION", $"{UtilityText("Homing")}. Teleport to the target and pummel them for {DamageValueText(chaosSnapPummelDamageCoefficient)} repeatedly while the skill is held. Release to {UtilityText("Launch")} the target for {DamageValueText(chaosSnapFinalDamageCoefficient)}. {HedgehogUtils.Helpers.wipIcon} Use your {UtilityText("utility skill")} to teleport away from or behind the target. {RedText($"Hold for the skill's entire duration to attack twice for {doomBlastDamageCoefficient * 100f}% damage each.")}");
+            Language.Add(prefix + "PRIMARY_DOOM_BLAST_PICKUP", $"Hold for the skill's entire duration to attack twice for {RedText($"{doomBlastDamageCoefficient * 100f}%")} each. {RedText("Corrupts Chaos Snap")}.");
             #endregion
             #endregion
 
@@ -86,7 +86,7 @@ namespace ShadowMod.Characters.Survivors.Shadow
             Language.Add(prefix + "UTILITY_BOOST_DESCRIPTION", $"Spend boost meter to {UtilityText($"move {100f * boostListedSpeedCoefficient}% faster")} than normal. If airborne, do a short {UtilityText("mid-air dash")}.");
 
             #region Doom Boost
-            Language.Add(prefix + "UTILITY_DOOM_BOOST_NAME", RedText("Doom Boost"));
+            Language.Add(prefix + "UTILITY_DOOM_BOOST_NAME", "Doom Boost");
             Language.Add(prefix + "UTILITY_DOOM_BOOST_DESCRIPTION", $"Spend boost meter to {RedText($"move {100f * doomBoostListedSpeedCoefficient}% faster")} than normal. If airborne, {RedText("fly")}.");
             #endregion
             #endregion
@@ -96,11 +96,11 @@ namespace ShadowMod.Characters.Survivors.Shadow
             Language.Add(prefix + "KEYWORD_KILL_COOLDOWN", KeywordText(killCooldownName, $"Charge this skill's cooldown by killing enemies or consuming {UtilityText("Chaos Marks")}. Additional charges increase the skill's duration."));
             #region Chaos Boost
             Language.Add(prefix + "SPECIAL_CHAOS_BOOST_NAME", $"Chaos Boost");
-            Language.Add(prefix + "SPECIAL_CHAOS_BOOST_DESCRIPTION", $"{RedText(killCooldownName)}. Release a burst of energy dealing {DamageValueText(chaosBoostDamageCoefficient)} and applying {UtilityText("Chaos Marks")}. Enhance your stats for {UtilityText(chaosBoostMaxDuration+"s")}. Reactivate to {UtilityText("upgrade")} the effect up to {DamageText("3")} times and reset its duration. After {DamageText("3")} uses, unleash {DeathText("Chaos Blast")}.");
+            Language.Add(prefix + "SPECIAL_CHAOS_BOOST_DESCRIPTION", $"{HealthText(killCooldownName)}. Release a burst of energy dealing {DamageValueText(chaosBoostDamageCoefficient)} and applying {UtilityText("Chaos Marks")}. Enhance your stats for {UtilityText(chaosBoostMaxDuration+"s")}. Reactivate to {UtilityText("upgrade")} the effect up to {DamageText("3")} times and reset its duration. After {DamageText("3")} uses, unleash {HealthText("Chaos Blast")}.");
 
             #region Doom
             Language.Add(prefix + "SPECIAL_DOOM_WING_NAME", HedgehogUtils.Helpers.wipIcon + " Doom Wing");
-            Language.Add(prefix + "SPECIAL_DOOM_WING_DESCRIPTION", $"{RedText(killCooldownName)}. Release a burst of energy dealing {DamageValueText(chaosBoostDamageCoefficient)} and applying {UtilityText("Chaos Marks")}. Grow wings, {RedText("greatly enhancing your stats")} and gaining {RedText("flight while boosting")} for {UtilityText(chaosBoostMaxDuration + "s")}. Reactivate to reset its duration. After {DamageText("3")} uses, unleash {DeathText("Chaos Blast")}.");
+            Language.Add(prefix + "SPECIAL_DOOM_WING_DESCRIPTION", $"{HealthText(killCooldownName)}. Release a burst of energy dealing {DamageValueText(chaosBoostDamageCoefficient)} and applying {UtilityText("Chaos Marks")}. Grow wings, {RedText("greatly enhancing your stats")} and gaining {RedText("flight while boosting")} for {UtilityText(chaosBoostMaxDuration + "s")}. Reactivate to reset its duration. After {DamageText("3")} uses, unleash {HealthText("Chaos Blast")}.");
             Language.Add(prefix + "SPECIAL_DOOM_WING_PICKUP", $"Grow Doom Wings, {RedText($"greatly increasing your stats")} and allowing you to {RedText("fly while boosting")}. {RedText("Corrupts Chaos Boost")}.");
             #endregion
             #endregion
@@ -109,12 +109,12 @@ namespace ShadowMod.Characters.Survivors.Shadow
             string chaosBlastDescription = $"{UtilityText("Homing")}. Hold the target in place and release a massive explosion dealing {DamageValueText(chaosBlastDamageCoefficient)} repeatedly.";
             Language.Add(prefix + "KEYWORD_CHAOS_BLAST", KeywordText("Chaos Blast", chaosBlastDescription));
             Language.Add(prefix + "SPECIAL_CHAOS_BLAST_NAME", $"Chaos Blast");
-            Language.Add(prefix + "SPECIAL_CHAOS_BLAST_DESCRIPTION", RedText(killCooldownName) + ". " + chaosBlastDescription);
+            Language.Add(prefix + "SPECIAL_CHAOS_BLAST_DESCRIPTION", HealthText(killCooldownName) + ". " + chaosBlastDescription);
             #endregion
 
             #region Chaos Control
             Language.Add(prefix + "SPECIAL_CHAOS_CONTROL_NAME", $"{HedgehogUtils.Helpers.wipIcon} Chaos Control");
-            Language.Add(prefix + "SPECIAL_CHAOS_CONTROL_DESCRIPTION", $"{RedText(killCooldownName)}. {HedgehogUtils.Helpers.wipIcon}");
+            Language.Add(prefix + "SPECIAL_CHAOS_CONTROL_DESCRIPTION", $"{HealthText(killCooldownName)}. {HedgehogUtils.Helpers.wipIcon}");
             #endregion
 
             #endregion
@@ -131,7 +131,8 @@ namespace ShadowMod.Characters.Survivors.Shadow
 
             Language.Add(prefix + "BLACK_DOOM_SPAWN", RedText("Black Doom appears.."));
             Language.Add(prefix + "BLACK_DOOM_NAME", "Black Doom");
-            Language.Add(prefix + "BLACK_DOOM_CONTEXT", "Accept Doom's Power..?");
+            Language.Add(prefix + "BLACK_DOOM_CONTEXT_NEUTRAL", "Accept Doom's Power..?");
+            Language.Add(prefix + "BLACK_DOOM_CONTEXT_DARK", "Accept Doom's Power");
             Language.Add(prefix + "BLACK_DOOM_DESCRIPTION", "As Shadow, gain a Doom Power, which permanently upgrades one of your skills.\n\nThis will set you on the Dark path for the rest of the run. You will be unable to use the Chaos Emeralds or remove your Inhibitor Rings.");
             #endregion
 

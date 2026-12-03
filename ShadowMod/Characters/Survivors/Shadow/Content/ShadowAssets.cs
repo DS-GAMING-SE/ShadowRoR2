@@ -158,22 +158,27 @@ namespace ShadowMod.Characters.Survivors.Shadow
             matSphereParticle.SetTexture("_RemapTex", texRedPinkRamp);
             Material matRedEyeFlash /*combine with EyeFlash component*/ = AssetAsyncReferenceManager<Material>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Titan.matTitanLaserGlob_mat).WaitForCompletion();
             Material matPinkPurpleLightning = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Items_ShockDamageAura.matDroneShockDamageElectricity02_mat).WaitForCompletion());
+            matPinkPurpleLightning.name = "matShadowPinkPurpleLightning";
             matPinkPurpleLightning.SetFloat("_Boost", 6f);
             matPinkPurpleLightning.SetFloat("_AlphaBias", 0f);
             matPinkPurpleLightning.SetFloat("_AlphaBoost", 3.5f);
             matPinkPurpleLightning.SetTexture("_RemapTex", texPurpleRamp);
             Material matYellowLightning = new Material(matPinkPurpleLightning);
+            matYellowLightning.name = "matShadowYellowLightning";
             matYellowLightning.SetTexture("_RemapTex", AssetAsyncReferenceManager<Texture>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampWarbanner2_png).WaitForCompletion());
             matYellowLightning.SetFloat("_AlphaBoost", 2f);
             Material matYellowLightningBroken = new Material(matYellowLightning);
+            matYellowLightningBroken.name = "matShadowYellowLightningBroken";
             matYellowLightningBroken.SetTexture("_Cloud1Tex", AssetAsyncReferenceManager<Texture>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_TiledTextures.texCloudDifferenceBW1_png).WaitForCompletion());
             matYellowLightningBroken.SetVector("_CutoffScroll", new Vector4(16, 48, 0, 0));
             Material matDoomLightning = new Material(matYellowLightning);
+            matDoomLightning.name = "matShadowDoomLightning";
             matDoomLightning.SetTexture("_RemapTex", texRedRamp);
             matDoomLightning.SetFloat("_AlphaBoost", 4f);
             matDoomLightning.SetFloat("_AlphaBias", 0.1f);
             matDoomLightning.SetFloat("_Boost", 10f);
             Material matDoomLightningBroken = new Material(matYellowLightningBroken);
+            matDoomLightningBroken.name = "matShadowDoomLightningBroken";
             matDoomLightningBroken.SetTexture("_RemapTex", texRedRamp);
             matDoomLightningBroken.SetFloat("_AlphaBoost", 3f);
             matDoomLightningBroken.SetFloat("_Boost", 10f);
@@ -232,7 +237,12 @@ namespace ShadowMod.Characters.Survivors.Shadow
             matInkStreak.name = "matShadowInkStreak";
             matInkStreak.SetTexture("_RemapTex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_ColorRamps.texRampMaulingRockHit_png)).WaitForCompletion());
             matInkStreak.SetColor("_TintColor", new Color(0.06f, 0.06f, 0.06f));
-            matInkStreak.SetTexture("_MainTex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Imp.texImpSwipeMask_png)).WaitForCompletion());
+            matInkStreak.SetTexture("_MainTex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Drifter.texDrifterTrailMask03_png)).WaitForCompletion());
+            matInkStreak.SetTextureScale("_MainTex", new Vector2(-1.5f, 1f));
+            matInkStreak.SetTextureOffset("_MainTex", new Vector2(1.25f, 0f));
+            matInkStreak.SetTextureScale("_Cloud1Tex", Vector2.one);
+            matInkStreak.SetTexture("_Cloud2Tex", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_TiledTextures.texCloudDifferenceBW2_png)).WaitForCompletion());
+            matInkStreak.SetTextureScale("_Cloud2Tex", Vector2.one);
             Material matInkSplat = AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC3_Tanker.matTankerGreasePuddleStreaks_mat)).WaitForCompletion();
             Material matDoomSwing = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.matWideGlow_mat)).WaitForCompletion());
             matDoomSwing.name = "matShadowDoomSwing";
@@ -247,11 +257,16 @@ namespace ShadowMod.Characters.Survivors.Shadow
             matDoomSwing.SetInt("_ZTest", 8);
             matDoomSwing.SetFloat("_InvFade", 0.7f);
             Material matDoomStars = new Material(AssetAsyncReferenceManager<Material>.LoadAsset(new AssetReferenceT<Material>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_DLC1_Common_Void.matNullifierGemPortal3_mat)).WaitForCompletion());
+            matDoomStars.name = "matShadowDoomStars";
             matDoomStars.SetTexture("_Height1", AssetAsyncReferenceManager<Texture>.LoadAsset(new AssetReferenceT<Texture>(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX_ParticleMasks.texAlphaGradient2Mask_png)).WaitForCompletion());
             matDoomStars.SetTextureScale("_Height1", new Vector2(1, 1));
             matDoomStars.SetTextureOffset("_Height1", new Vector2(0, 0));
             matDoomStars.SetVector("_ScrollSpeed", new Vector4(0, 0, 3, 10));
             // Look into Death Mark VFX mats for Doom
+            // Look into Shadow Cloak N'Tormat for Doom-related shadowy mist
+            // Look into Sanguine Chalice for Chaos Boost aura
+            // For Chaos Control freezing, look at MidasTouchFrozenState or look at MedusaShardBehaviour.... whatever that is (Is it for Champ Rush?)
+            // For Chaos Control freezing, maaaybe GetComponent<ModelTemporaryEffectManager>().ApplyEffect(new ModelEffectStruct{ effectType = ModelEffect.Stop });
 
             Mesh donut1Mesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mdlVFXDonut1_fbx).WaitForCompletion();
             Mesh donut2Mesh = AssetAsyncReferenceManager<Mesh>.LoadAsset(RoR2BepInExPack.GameAssetPathsBetter.RoR2_Base_Common_VFX.mdlVFXDonut2_fbx).WaitForCompletion();
@@ -296,7 +311,8 @@ namespace ShadowMod.Characters.Survivors.Shadow
             GameObject doomBlastPrefab = AssetAsyncReferenceManager<GameObject>.LoadAsset(doomBlastRef).WaitForCompletion();
             doomBlastEffect = new EntityStateGameObject(doomBlastRef.AssetGUID);
             doomBlastEffect.unloadType = AsyncReferenceHandleUnloadType.OnRunEnd;
-            Asset.CreateEffect(doomBlastPrefab, 0.75f, false, "", out _, out _);
+            Asset.CreateEffect(doomBlastPrefab, 0.75f, false, "", out var doomBlastVfx, out _);
+            doomBlastVfx.vfxIntensity = VFXAttributes.VFXIntensity.Medium;
             doomBlastPrefab.transform.GetChild(0).GetComponent<ParticleSystemRenderer>().sharedMaterial = matTracerBright;
             doomBlastPrefab.transform.GetChild(1).GetComponent<ParticleSystemRenderer>().sharedMaterial = matTracerBright;
             doomBlastPrefab.transform.GetChild(2).GetComponent<ParticleSystemRenderer>().sharedMaterial = matGlowSoft;
@@ -404,7 +420,8 @@ namespace ShadowMod.Characters.Survivors.Shadow
             GameObject killCooldownChargedPrefab = AssetAsyncReferenceManager<GameObject>.LoadAsset(killCooldownChargedRef).WaitForCompletion();
             killCooldownChargedEffect = new EntityStateGameObject(killCooldownChargedRef.AssetGUID);
             killCooldownChargedEffect.unloadType = AsyncReferenceHandleUnloadType.OnRunEnd;
-            Asset.CreateEffect(killCooldownChargedPrefab, 0.7f, true, "Play_dsshadowthehedgehog_special_charged", out _, out _);
+            Asset.CreateEffect(killCooldownChargedPrefab, 0.7f, true, "Play_dsshadowthehedgehog_special_charged", out var killCooldownChargedVfx, out _);
+            killCooldownChargedVfx.vfxPriority = VFXAttributes.VFXPriority.Medium;
             killCooldownChargedPrefab.transform.GetChild(0).gameObject.SetMaterialAndMesh(matSubtleSoftRing, donut1Mesh);
             killCooldownChargedPrefab.transform.GetChild(1).GetComponent<ParticleSystemRenderer>().sharedMaterial = matGlowSoft;
             killCooldownChargedPrefab.transform.GetChild(2).gameObject.SetMaterialAndMesh(matYellowLightningBroken, electricRingMesh);
@@ -543,7 +560,7 @@ namespace ShadowMod.Characters.Survivors.Shadow
                 if (bgTransform.TryGetComponent<AsyncImage>(out var asyncImage))
                 {
                     asyncImage.Clear();
-                    asyncImage.SetAddress(shadowLogoIconRef);
+                    //asyncImage.SetAddress(shadowLogoIconRef); SetAssetReference ONCE GAMELIBS UPDATAE
                 }
                 if (bgTransform.TryGetComponent<RawImage>(out var image))
                 {

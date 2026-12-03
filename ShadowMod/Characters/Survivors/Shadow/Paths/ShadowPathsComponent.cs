@@ -55,7 +55,7 @@ namespace ShadowMod.Characters.Survivors.Shadow.Paths
 
             if (doomPowerCount == lastDoomPowerCount) return;
 
-            if (NetworkServer.active && doomPowerCount >= ShadowStaticValues.doomPowersMax) RoR2.Util.KarmaEventTrigger("ChaosEmeraldKarma");
+            if (NetworkServer.active && doomPowerCount >= ShadowStaticValues.doomPowersMax && HedgehogUtils.Config.KarmaFromChaosEmeralds().Value) RoR2.Util.KarmaEventTrigger("ChaosEmeraldKarma");
 
             for (int i = 0; i < DoomPowerDef.doomPowerDefs.Length; i++)
             {
